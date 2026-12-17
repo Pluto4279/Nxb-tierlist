@@ -21,8 +21,9 @@ h1 b{font-weight:400;color:var(--coral)}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
 button{font:600 14px/1 Inter,sans-serif;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--row);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--coral)}
-button.go{background:var(--coral);border-color:var(--coral);color:#0f1115;min-height:48px;padding:0 24px;font-size:15px}
-@media(max-width:600px){.foot{justify-content:stretch}.foot button{flex:1}main{padding-top:16px}.card{padding:12px}}
+button.go{display:inline-flex;align-items:center;gap:8px;background:var(--coral);border-color:var(--coral);color:#0f1115;min-height:0;padding:.75em 1em;font-size:15px;line-height:1}
+button.go svg{width:1.1em;height:1.1em;flex:none}
+@media(max-width:600px){main{padding-top:16px}.card{padding:12px}}
 button.go:hover{background:var(--ink)}
 button:focus-visible,.lab:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 .tiers{display:grid;gap:6px}
@@ -34,7 +35,7 @@ button:focus-visible,.lab:focus-visible{outline:2px solid var(--coral);outline-o
 .rc button,.rc label{width:30px;height:30px;min-height:0;padding:0;border-radius:8px;display:grid;place-items:center;font-size:15px;color:var(--muted);background:transparent;border:1px solid var(--line);cursor:pointer;position:relative;overflow:hidden}
 .rc label i{width:14px;height:14px;border-radius:50%;display:block}
 .rc input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.pool{position:sticky;bottom:0;z-index:5;margin:14px -16px -16px;padding:12px 16px 16px;background:var(--card);border-top:1px solid var(--line);border-radius:0 0 16px 16px;max-height:42vh;overflow-y:auto}
+.pool{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .pool .zone{min-height:84px;border:1px dashed rgba(255,255,255,.14)}
 .t{width:66px;height:66px;border-radius:8px;overflow:hidden;position:relative;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border:2px solid transparent;flex:none;background:#000}
 .t img{width:100%;height:100%;display:block;pointer-events:none}
@@ -49,7 +50,7 @@ button:focus-visible,.lab:focus-visible{outline:2px solid var(--coral);outline-o
 #shot div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;max-width:min(920px,100%);max-height:100%;overflow:auto;display:grid;gap:12px;justify-items:center}
 #shot img{max-width:100%;border-radius:10px}
 #shot p{margin:0;color:var(--muted);font-size:14px;text-align:center}
-@media(max-width:600px){.lab{flex-basis:56px;font-size:16px}.pool{margin:12px -12px -12px;padding:10px 12px 12px}.t{width:54px;height:54px}.t span{display:none}.row{min-height:66px}.rc button,.rc label{width:26px;height:26px}}
+@media(max-width:600px){.lab{flex-basis:56px;font-size:16px}.t{width:54px;height:54px}.t span{display:none}.row{min-height:66px}.rc button,.rc label{width:26px;height:26px}}
 @media(prefers-reduced-motion:reduce){.zone{transition:none}}
 </style>
 </head>
@@ -68,7 +69,7 @@ button:focus-visible,.lab:focus-visible{outline:2px solid var(--coral);outline-o
   <div class="tiers" id="tiers"></div>
   <div class="pool"><div class="zone" id="pool" data-tier="-1" aria-label="Unranked"></div></div>
 </section>
-<div class="foot"><button id="save" type="button" class="go">Save as image</button></div>
+<div class="foot"><button id="save" type="button" class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Save as image</button></div>
 <div id="msg" role="status"></div>
 </main>
 <div id="shot" role="dialog" aria-label="Tier list image"><div><img id="shotimg" alt="Tier list image"><p>Press and hold (or right-click) the image to save it.</p><button id="shotclose" type="button">Close</button></div></div>
