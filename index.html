@@ -43,8 +43,9 @@ button:focus-visible,.lab:focus-visible{outline:2px solid var(--coral);outline-o
 .t.sel{border-color:var(--coral)}
 .t.ph{opacity:.3}
 .ghost{position:fixed;pointer-events:none;z-index:50;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 8px 24px rgba(0,0,0,.5)}
-.foot{display:flex;justify-content:flex-end;margin-top:16px}
-#msg{color:var(--coral);font-weight:600;font-size:14px;min-height:20px;text-align:center;margin-top:8px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:16px}
+.foot button{min-height:0;padding:.75em 1em;font-size:15px;line-height:1}
+#msg{color:var(--coral);font-weight:600;font-size:14px;min-height:20px;text-align:right;margin-top:8px}
 #shot{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.8);display:none;place-items:center;padding:16px}
 #shot.on{display:grid}
 #shot div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;max-width:min(920px,100%);max-height:100%;overflow:auto;display:grid;gap:12px;justify-items:center}
@@ -60,16 +61,11 @@ button:focus-visible,.lab:focus-visible{outline:2px solid var(--coral);outline-o
 <section class="card">
   <div class="head">
     <input id="name" aria-label="Tier list title" value="Characters Tierlist" maxlength="60">
-    <div class="tools">
-      <button id="add" type="button">Add tier</button>
-      <button id="undo" type="button">Undo</button>
-      <button id="reset" type="button">Reset</button>
-    </div>
   </div>
   <div class="tiers" id="tiers"></div>
   <div class="pool"><div class="zone" id="pool" data-tier="-1" aria-label="Unranked"></div></div>
 </section>
-<div class="foot"><button id="save" type="button" class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Save as image</button></div>
+<div class="foot"><button id="add" type="button">Add tier</button><button id="undo" type="button">Undo</button><button id="reset" type="button">Reset</button><button id="save" type="button" class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Save as image</button></div>
 <div id="msg" role="status"></div>
 </main>
 <div id="shot" role="dialog" aria-label="Tier list image"><div><img id="shotimg" alt="Tier list image"><p>Press and hold (or right-click) the image to save it.</p><button id="shotclose" type="button">Close</button></div></div>
